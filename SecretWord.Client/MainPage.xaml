@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SecretWord.Client.MainPage"
+             Title="Секретне слово"
+             BackgroundColor="#F6F7FB">
+
+    <ScrollView>
+        <Grid Padding="20"
+              RowDefinitions="Auto,Auto,Auto,*"
+              RowSpacing="16"
+              MaximumWidthRequest="760"
+              HorizontalOptions="Center">
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Секретне слово"
+                       FontSize="34"
+                       FontAttributes="Bold"
+                       TextColor="#1C2635" />
+                <Label Text="TCP-гра: підключіться до сервера, вводьте букви й відкривайте слово."
+                       FontSize="15"
+                       TextColor="#526070" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    BackgroundColor="White"
+                    Stroke="#DDE3EA"
+                    StrokeThickness="1"
+                    Padding="14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="10"
+                      RowSpacing="10">
+                    <Entry x:Name="HostEntry"
+                           Grid.ColumnSpan="2"
+                           Placeholder="Адреса сервера"
+                           Text="127.0.0.1"
+                           Keyboard="Url" />
+                    <Entry x:Name="PortEntry"
+                           Grid.Row="1"
+                           Placeholder="Порт"
+                           Text="5050"
+                           Keyboard="Numeric" />
+                    <Button x:Name="ConnectButton"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="Підключитись"
+                            Clicked="OnConnectClicked" />
+                    <Button x:Name="NewGameButton"
+                            Grid.Row="2"
+                            Grid.ColumnSpan="2"
+                            Text="Нова гра"
+                            Clicked="OnNewGameClicked"
+                            IsEnabled="False" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    BackgroundColor="White"
+                    Stroke="#DDE3EA"
+                    StrokeThickness="1"
+                    Padding="18">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+                    <Label x:Name="BoardLabel"
+                           Text="_ _ _ _ _"
+                           FontSize="42"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           TextColor="#111827" />
+                    <Grid RowDefinitions="Auto,Auto"
+                          RowSpacing="6">
+                        <Label x:Name="AttemptsLabel"
+                               Text="Спроби: -"
+                               FontSize="16"
+                               TextColor="#374151"
+                               VerticalOptions="Center" />
+                        <Label x:Name="StatusLabel"
+                               Grid.Row="1"
+                               Text="Очікування підключення"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#0F766E"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,130"
+                          ColumnSpacing="10">
+                        <Entry x:Name="LetterEntry"
+                               Placeholder="Введіть букву"
+                               MaxLength="1"
+                               IsEnabled="False"
+                               TextChanged="OnLetterTextChanged" />
+                        <Button x:Name="GuessButton"
+                                Grid.Column="1"
+                                Text="Спробувати"
+                                Clicked="OnGuessClicked"
+                                IsEnabled="False" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="3"
+                    BackgroundColor="White"
+                    Stroke="#DDE3EA"
+                    StrokeThickness="1"
+                    Padding="14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Історія спроб"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#1F2937" />
+                    <CollectionView x:Name="HistoryView"
+                                    HeightRequest="220">
+                        <CollectionView.EmptyView>
+                            <Label Text="Ще немає спроб."
+                                   TextColor="#6B7280" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding .}"
+                                       Padding="0,6"
+                                       FontSize="15"
+                                       TextColor="#374151" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
